@@ -1,20 +1,6 @@
 {
-  "lastUpdated": "2026-11-22T00:00:00Z",
+  "lastUpdated": "2026-11-23T00:00:00Z",
   "events": [
-    {
-      "id": "313",
-      "title": "Safeguarding Sunday",
-      "date": "2026-11-22",
-      "startTime": "16:00",
-      "endTime": "17:30",
-      "location": "Community Centre",
-      "description": "",
-      "category": "sunday",
-      "categoryLabel": "Sunday Service",
-      "categoryColour": "#15aabf",
-      "imageUrl": "",
-      "signupUrl": ""
-    },
     {
       "id": "354",
       "title": "3-2-1",
