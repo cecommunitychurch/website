@@ -299,7 +299,7 @@ strong {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-lg);
+  gap: var(--space-md);
 }
 
 @media (min-width: 768px) {
@@ -358,7 +358,7 @@ strong {
   gap: 0.6rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1240px) {
   .nav-links {
     display: flex;
   }
@@ -409,6 +409,17 @@ strong {
   opacity: 1;
 }
 
+/* ---- Seasonal nav link (Christmas) -------------------- */
+.nav-link-xmas::before {
+  content: '\2605';
+  margin-right: 0.3em;
+  color: #b8862b;
+}
+
+.site-nav:not(.scrolled) .nav-link-xmas::before {
+  color: var(--col-candle);
+}
+
 /* ---- Nav: unscrolled state (white text on dark hero) --- */
 .site-nav:not(.scrolled) .nav-logo-name {
   color: var(--col-white);
@@ -437,11 +448,21 @@ strong {
 
 .nav-cta {
   display: none;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 @media (min-width: 900px) {
   .nav-cta {
     display: inline-flex;
+  }
+}
+
+/* Between 900px and the full nav, keep the button beside the hamburger */
+@media (min-width: 900px) and (max-width: 1239px) {
+  .nav-cta {
+    margin-left: auto;
+    margin-right: var(--space-sm);
   }
 }
 
@@ -463,7 +484,7 @@ strong {
   background: rgba(0,0,0,0.05);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1240px) {
   .nav-toggle {
     display: none;
   }
@@ -2055,4 +2076,417 @@ strong {
 .hover-lift:hover {
   box-shadow: 0 8px 32px rgba(0,0,0,0.15) !important;
   transform: translateY(-2px) !important;
+}
+
+/* ---- Christmas page ----------------------------------- */
+:root {
+  --col-candle: #e9c46a;
+}
+
+.xmas-hero {
+  background: var(--col-text);
+  padding-top: calc(var(--nav-h) + var(--space-xl));
+  padding-bottom: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.xmas-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 45% 60% at 78% 55%, rgba(233, 196, 106, 0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 60% at 5% 80%, rgba(177, 197, 164, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.xmas-hero-inner {
+  position: relative;
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .xmas-hero {
+    padding-top: calc(var(--nav-h) + var(--space-2xl));
+    padding-bottom: var(--space-2xl);
+  }
+  .xmas-hero-inner {
+    grid-template-columns: 1fr minmax(0, 27rem);
+    gap: var(--space-2xl);
+  }
+}
+
+.xmas-hero .eyebrow {
+  color: var(--col-candle);
+}
+
+.xmas-hero h1 {
+  color: var(--col-white);
+  margin-top: var(--space-xs);
+}
+
+.xmas-hero-text p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  font-weight: 300;
+  margin-top: var(--space-md);
+  max-width: 34rem;
+}
+
+/* Falling snow: two tiled layers of flakes, the nearer one larger and faster */
+.xmas-snow,
+.xmas-snow::before,
+.xmas-snow::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.xmas-snow {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.xmas-snow::before,
+.xmas-snow::after {
+  content: '';
+  inset: 0 -24px;
+}
+
+.xmas-snow::before {
+  background-image:
+    radial-gradient(circle at 12% 8%,  rgba(255,255,255,0.55) 1px, transparent 1.6px),
+    radial-gradient(circle at 38% 34%, rgba(255,255,255,0.45) 1px, transparent 1.6px),
+    radial-gradient(circle at 71% 16%, rgba(255,255,255,0.5)  1px, transparent 1.6px),
+    radial-gradient(circle at 88% 62%, rgba(255,255,255,0.4)  1px, transparent 1.6px),
+    radial-gradient(circle at 24% 74%, rgba(255,255,255,0.5)  1px, transparent 1.6px),
+    radial-gradient(circle at 56% 88%, rgba(255,255,255,0.45) 1px, transparent 1.6px),
+    radial-gradient(circle at 63% 52%, rgba(255,255,255,0.35) 1px, transparent 1.6px);
+  background-size: 220px 220px;
+  animation: xmas-snow-fall 22s linear infinite, xmas-snow-sway 7s ease-in-out infinite alternate;
+}
+
+.xmas-snow::after {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,0.7)  1.8px, transparent 2.8px),
+    radial-gradient(circle at 64% 6%,  rgba(255,255,255,0.6)  2px,   transparent 3px),
+    radial-gradient(circle at 82% 44%, rgba(255,255,255,0.65) 1.6px, transparent 2.6px),
+    radial-gradient(circle at 42% 68%, rgba(255,255,255,0.55) 2px,   transparent 3px),
+    radial-gradient(circle at 8% 90%,  rgba(255,255,255,0.6)  1.6px, transparent 2.6px);
+  background-size: 360px 360px;
+  animation: xmas-snow-fall-near 14s linear infinite, xmas-snow-sway 5s ease-in-out -2s infinite alternate;
+}
+
+@keyframes xmas-snow-fall {
+  to { background-position: 0 220px; }
+}
+
+@keyframes xmas-snow-fall-near {
+  to { background-position: 0 360px; }
+}
+
+@keyframes xmas-snow-sway {
+  from { transform: translateX(-12px); }
+  to   { transform: translateX(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow::before,
+  .xmas-snow::after {
+    animation: none;
+  }
+}
+
+/* December calendar: event days lit like Advent windows */
+.xmas-cal-head,
+.xmas-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+}
+
+.xmas-cal-head {
+  margin-bottom: 0.5rem;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+}
+
+.xmas-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 3.6vw, 1.3rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.xmas-day.is-blank {
+  border-color: transparent;
+}
+
+.xmas-day.is-lit {
+  background: var(--col-candle);
+  border-color: var(--col-candle);
+  color: #2b1f06;
+  font-weight: 700;
+  box-shadow: 0 0 28px rgba(233, 196, 106, 0.45);
+  animation: xmas-light 0.7s var(--ease-out) both;
+  animation-delay: calc(0.4s + var(--lit-order) * 0.35s);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.xmas-day.is-lit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(233, 196, 106, 0.65);
+}
+
+.xmas-day.is-lit:focus-visible {
+  outline: 3px solid var(--col-white);
+  outline-offset: 3px;
+}
+
+.xmas-day.is-star {
+  color: var(--col-candle);
+  border-color: rgba(233, 196, 106, 0.4);
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  animation: xmas-light 0.7s var(--ease-out) both;
+  animation-delay: calc(0.4s + var(--lit-order) * 0.35s);
+}
+
+.xmas-day.is-star svg {
+  width: 44%;
+  height: auto;
+}
+
+@keyframes xmas-light {
+  from {
+    background-color: transparent;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-day.is-lit,
+  .xmas-day.is-star {
+    animation: none;
+  }
+}
+
+/* Events in date order */
+.xmas-timeline {
+  max-width: 54rem;
+}
+
+.xmas-event {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--col-line);
+  scroll-margin-top: calc(var(--nav-h) + var(--space-sm));
+}
+
+.xmas-event:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+@media (min-width: 768px) {
+  .xmas-event {
+    grid-template-columns: 9rem 1fr;
+    gap: var(--space-lg);
+    padding-block: var(--space-xl);
+  }
+}
+
+.xmas-date-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  line-height: 0.9;
+  color: var(--col-rust);
+}
+
+.xmas-date-day {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--col-muted);
+}
+
+.xmas-event-body {
+  max-width: 38rem;
+}
+
+.xmas-event-when {
+  margin-top: 0.35rem;
+  font-weight: 600;
+  color: var(--col-text);
+}
+
+.xmas-event-body > p + p {
+  margin-top: var(--space-sm);
+}
+
+.xmas-facts {
+  margin-top: var(--space-md);
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.xmas-facts div {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--space-sm);
+}
+
+.xmas-facts dt {
+  font-weight: 600;
+  color: var(--col-muted);
+}
+
+.xmas-cal-link {
+  display: inline-block;
+  margin-top: var(--space-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--col-rust);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.xmas-cal-link:hover,
+.xmas-cal-link:focus-visible {
+  color: var(--col-rust-dark);
+}
+
+/* Closing band: verse and directions */
+.xmas-close {
+  background: var(--col-text);
+  color: rgba(255, 255, 255, 0.75);
+  padding-block: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .xmas-close {
+    padding-block: var(--space-2xl);
+  }
+}
+
+.xmas-close-inner {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 900px) {
+  .xmas-close-inner {
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+}
+
+.xmas-verse blockquote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  line-height: 1.45;
+  color: var(--col-white);
+}
+
+.xmas-verse figcaption {
+  margin-top: var(--space-sm);
+  color: var(--col-candle);
+}
+
+.xmas-find h2 {
+  color: var(--col-white);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.xmas-find p {
+  margin-top: var(--space-sm);
+}
+
+.xmas-find a:not(.btn) {
+  color: var(--col-white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.xmas-find-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: var(--space-lg);
+}
+
+/* Homepage strip and What's On link pointing to the Christmas page */
+.xmas-strip {
+  background: var(--col-text);
+  padding-block: var(--space-lg);
+}
+
+.xmas-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.xmas-strip h2 {
+  color: var(--col-white);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.xmas-strip-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin-top: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+}
+
+.xmas-strip-dates li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.xmas-strip-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 5px;
+  background: var(--col-candle);
+  color: #2b1f06;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(233, 196, 106, 0.35);
+}
+
+.page-hero p .xmas-hero-link {
+  color: var(--col-candle);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

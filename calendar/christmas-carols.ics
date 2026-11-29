@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Coopers Edge Community Church//Christmas 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:christmas-carols-2026@cecommunitychurch.com
+DTSTAMP:20261129T120000Z
+DTSTART:20261213T160000Z
+DTEND:20261213T170000Z
+SUMMARY:Christmas Carols
+DESCRIPTION:A fun\, interactive carol celebration for the whole family.
+LOCATION:@TheEdge Community Centre\, Typhoon Way\, Brockworth\, Gloucester GL3 4DY
+URL:https://cecommunitychurch.com/christmas#carols
+END:VEVENT
+END:VCALENDAR

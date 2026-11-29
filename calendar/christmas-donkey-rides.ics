@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Coopers Edge Community Church//Christmas 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:christmas-donkey-rides-2026@cecommunitychurch.com
+DTSTAMP:20261129T120000Z
+DTSTART:20261206T110000Z
+DTEND:20261206T140000Z
+SUMMARY:Donkey Rides at the Christmas Fair
+DESCRIPTION:Donkey rides at the Community Centre Christmas Fair. £1 per ride\, cash only.
+LOCATION:@TheEdge Community Centre\, Typhoon Way\, Brockworth\, Gloucester GL3 4DY
+URL:https://cecommunitychurch.com/christmas#donkey-rides
+END:VEVENT
+END:VCALENDAR

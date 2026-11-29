@@ -48,10 +48,12 @@
   }
 
   /* ---- Active nav link ----------------------------------- */
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  // GitHub Pages serves /christmas and /christmas.html alike, so compare without the extension
+  const stripExt = (path) => path.replace(/\.html$/, '');
+  const currentPath = stripExt(window.location.pathname.split('/').pop() || 'index.html');
   document.querySelectorAll('.nav-link').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+    const href = stripExt(link.getAttribute('href'));
+    if (href === currentPath) {
       link.classList.add('active');
     }
   });

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Coopers Edge Community Church//Christmas 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:christmas-eve-pyjama-service-2026@cecommunitychurch.com
+DTSTAMP:20261129T120000Z
+DTSTART:20261224T173000Z
+DTEND:20261224T180000Z
+SUMMARY:Christmas Eve Pyjama Service
+DESCRIPTION:A short\, relaxed 30-minute family service. Come in your pyjamas!
+LOCATION:@TheEdge Community Centre\, Typhoon Way\, Brockworth\, Gloucester GL3 4DY
+URL:https://cecommunitychurch.com/christmas#christmas-eve
+END:VEVENT
+END:VCALENDAR
