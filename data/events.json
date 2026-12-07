@@ -1,20 +1,6 @@
 {
-  "lastUpdated": "2026-12-06T00:00:00Z",
+  "lastUpdated": "2026-12-07T00:00:00Z",
   "events": [
-    {
-      "id": "358",
-      "title": "Donkey Rides",
-      "date": "2026-12-06",
-      "startTime": "11:00",
-      "endTime": "14:00",
-      "location": "The Edge Community Centre",
-      "description": "Ever wondered what it might have been like for Mary on her journey to Bethlehem?\n\nAs part of the Community Centre Christmas Fair, come and enjoy a donkey ride and experience a little of the Christmas story!\n\n£1 per ride, cash only.",
-      "category": "general",
-      "categoryLabel": "General",
-      "categoryColour": "#062f6a",
-      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/358_tzoeTkZh_lg.png",
-      "signupUrl": ""
-    },
     {
       "id": "324",
       "title": "Brick Club",
