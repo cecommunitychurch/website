@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cardo&family=Inter:wght@400;600&display=block" rel="stylesheet">
+<style>
+body{margin:0;background:#f9f9f7;font-family:Inter,sans-serif;color:#111;padding:40px 48px;width:1540px}
+h1{font-family:Cardo,serif;font-weight:400;font-size:48px;margin:0 0 8px}
+.lede{font-size:21px;line-height:1.5;color:#3a3a3a;margin:0 0 28px;max-width:70ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px}
+img{width:100%;display:block;border:1px solid #e4e0d8}
+p{margin:10px 0 0;font-size:19px;line-height:1.45;color:#3a3a3a}
+b{color:#111;font-weight:600}
+</style></head><body>
+<h1 id="t"></h1><p class="lede" id="l"></p>
+<div class="grid">
+<div><img id="i1"><p><b>Welcome</b> – before the service, with website and QR code.</p></div>
+<div><img id="i2"><p><b>Quiet</b> – during prayer or talks; no words, so the screen doesn't draw the eye.</p></div>
+<div><img id="i3"><p><b>Goodbye</b> – as people leave.</p></div>
+<div><img id="i4"><p><b>Christmas</b> – an example seasonal version in the same style.</p></div>
+</div>
+<script>
+const d = new URLSearchParams(location.search).get('d');
+const info = {
+ a:['A. Hero','The website homepage as a slide: dark warm charcoal with faint rust and sage glows, the full-colour emblem, Cardo headings. Low glare, so it suits a darker hall and sits quietly during the service.'],
+ b:['B. Street','Light, like the website\'s paper-coloured sections. The Coopers Edge photo is framed beside the words, so no text sits on the picture. The photo is the only copy available and has faint marks from removing the old text.'],
+ c:['C. Circle','The four circling arrows from the emblem, drawn large around the words: people arriving, leaving and coming back. The brightest option; the Christmas version switches to a dark background.'],
+ o:['D. Updated original','The current layout kept familiar, with the readability fixes: an easier-to-read font, words in the sky rather than over the houses, and a logo that can be read from the back.'],
+}[d];
+document.getElementById('t').textContent = info[0];
+document.getElementById('l').textContent = info[1];
+['welcome','quiet','goodbye','xmas'].forEach((m,i)=>document.getElementById('i'+(i+1)).src=`pack/${d}-${m}.png`);
+</script></body></html>

@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coopers Edge Welcome Slides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; each design is a section with its four versions in a 2x2 grid; the form to give a view closes the page. */
+:root{
+  --bg:#f9f9f7; --card:#ffffff; --fg:#111111; --muted:#5c5a56; --line:#e4e0d8;
+  --accent:#b84e2c; --accent-ink:#ffffff; --sage:#b1c5a4; --focus:#2d6cdf;
+  --font-display:'Cardo', Georgia, 'Times New Roman', serif;
+  --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#161412; --card:#1f1c19; --fg:#f3efe8; --muted:#b9b1a6; --line:#34302b;
+  --accent:#e8906f; --accent-ink:#161412; --sage:#8fa784; --focus:#8ab4ff; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#161412; --card:#1f1c19; --fg:#f3efe8; --muted:#b9b1a6; --line:#34302b;
+  --accent:#e8906f; --accent-ink:#161412; --sage:#8fa784; --focus:#8ab4ff; color-scheme:dark }
+
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px;padding-block:48px 80px}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:22px;font-family:var(--font-body);font-weight:600;line-height:1.3}
+p{margin:0;max-width:68ch}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+
+header.intro{display:grid;gap:18px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.intro .lede{font-size:19px;color:var(--fg)}
+.intro .facts{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--muted);font-size:15px}
+.intro .facts b{color:var(--fg);font-weight:600}
+.jump{display:inline-block;justify-self:start;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  font-weight:600;padding:12px 20px;border-radius:8px}
+
+section.design{display:grid;gap:22px;padding-block:56px;border-bottom:1px solid var(--line)}
+.design .head{display:grid;gap:10px}
+.design .letter{font-family:var(--font-display);font-style:italic;color:var(--accent);font-size:24px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+figure{margin:0;display:grid;gap:8px;min-width:0}
+figure img{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+figcaption{font-size:15px;color:var(--muted)}
+figcaption b{color:var(--fg);font-weight:600}
+.note{font-size:15px;color:var(--muted);border-left:3px solid var(--sage);padding-left:14px}
+
+section.fonts{display:grid;gap:22px;padding-block:56px;border-bottom:1px solid var(--line)}
+.fontgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+
+section.vote{display:grid;gap:24px;padding-block:56px}
+form{display:grid;gap:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+legend{font-weight:600;margin-bottom:6px;padding:0}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choice span{display:block;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-size:16px;background:var(--bg)}
+.choice input:checked + span{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600}
+.choice input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+label.block{display:grid;gap:8px;font-weight:600}
+textarea{font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:12px;min-height:110px;resize:vertical;width:100%;box-sizing:border-box}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:inherit;font-weight:600;border-radius:8px;padding:12px 20px;cursor:pointer;border:1.5px solid var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink)}
+button.secondary{background:transparent;color:var(--fg);border-color:var(--line)}
+button:disabled{opacity:.55;cursor:default}
+.status{font-size:15px;color:var(--muted)}
+.copybox{display:grid;gap:8px}
+.copybox textarea{min-height:120px;font-size:15px}
+
+.results{display:grid;gap:18px}
+.tally{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:180px 1fr 40px;gap:12px;align-items:center;font-size:16px}
+.bar .track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:7px}
+.bar .n{font-variant-numeric:tabular-nums;text-align:right}
+.views{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.views li{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+.views .who{font-weight:600}
+.views .what{color:var(--muted);font-size:15px}
+[hidden]{display:none!important}
+
+@media (max-width:700px){
+  .shots{grid-template-columns:minmax(0,1fr)}
+  .fontgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar{grid-template-columns:110px 1fr 32px}
+  form{padding:20px}
+}
+
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+  :root,:root:not([data-theme="light"]){--bg:#ffffff;--card:#ffffff;--fg:#111111;--muted:#4f4c48;--line:#dcd7ce;--accent:#b84e2c;--sage:#9db58f;color-scheme:light}
+  body{font-size:11.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:34pt} h2{font-size:24pt}
+  header.intro{padding-bottom:18pt}
+  section.design,section.fonts,section.decide{break-before:page;padding-block:0;border-bottom:0;gap:12pt}
+  #design-a{break-before:auto;padding-top:14pt}
+  header.intro{gap:10pt;padding-bottom:12pt}
+  .intro .lede{font-size:11.5pt}
+  h1{font-size:30pt}
+  section.decide{break-before:auto;padding-top:22pt}
+  .shots{gap:12pt} .fontgrid{gap:10pt}
+  figure{break-inside:avoid;gap:4pt}
+  figcaption,.note,.status{font-size:9.5pt}
+}
+section.decide{display:grid;gap:14px;padding-block:56px}
+.decide ol{margin:0;padding-left:1.3em;display:grid;gap:10px;max-width:68ch}
+</style>
+
+</head><body><div class="wrap">
+  <header class="intro">
+    <h1>Welcome slides</h1>
+    <p class="lede">We've used the same Welcome slide for a few years. These are four options for replacing it, each matched to the church website and built to be easy to read from the back of the hall, including for people with low vision. Each design is shown in four versions: Welcome, Quiet, Goodbye and an example Christmas version.</p>
+    <div class="facts">
+      <span><b>Four designs</b>, each in four versions</span>
+      <span><b>1920 × 1080</b>, the projector's full resolution</span>
+      <span><b>QR code</b> links to cecommunitychurch.com</span>
+    </div>
+    
+  </header>
+
+  <section class="design" id="design-a" aria-labelledby="h-a">
+    <div class="head">
+      <span class="letter">Design A</span>
+      <h2 id="h-a">Hero</h2>
+      <p>The website homepage as a slide: dark warm charcoal with faint rust and sage glows, the full-colour emblem and the website's Cardo headings. It puts little light into the room, so it sits quietly on screen during the service.</p>
+    </div>
+    <div class="shots" data-design="a"></div>
+    <p class="note">White text on charcoal measures over 12:1 contrast; the tan line is 7.6:1. The guideline minimum is 4.5:1.</p>
+  </section>
+
+  <section class="design" id="design-b" aria-labelledby="h-b">
+    <div class="head">
+      <span class="letter">Design B</span>
+      <h2 id="h-b">Street</h2>
+      <p>Light, like the website's paper-coloured sections. The Coopers Edge photo is framed beside the words, so no text sits on the picture. We no longer have the original photo; this copy came from the old slide and shows faint marks where the old lettering was removed.</p>
+    </div>
+    <div class="shots" data-design="b"></div>
+    <p class="note">Dark text on paper measures 8:1 or more; the deep red "Happy Christmas" is 7.1:1.</p>
+  </section>
+
+  <section class="design" id="design-c" aria-labelledby="h-c">
+    <div class="head">
+      <span class="letter">Design C</span>
+      <h2 id="h-c">Circle</h2>
+      <p>The four circling arrows from our emblem, drawn large around the words: people arriving, leaving and coming back. The brightest of the four. The Christmas version switches to a dark background.</p>
+    </div>
+    <div class="shots" data-design="c"></div>
+    <p class="note">Black on paper measures over 17:1. The coloured arrows are decoration and carry no words.</p>
+  </section>
+
+  <section class="design" id="design-d" aria-labelledby="h-d">
+    <div class="head">
+      <span class="letter">Design D</span>
+      <h2 id="h-d">Updated original</h2>
+      <p>The current slide kept familiar, with fixes: an easier font, the words moved into the sky so they don't cross the houses, the photo's colour brought back, and a logo that can be read from the back. On the current slide the grey logo measures 2.1:1 and fails the guideline; here it is about 7:1.</p>
+    </div>
+    <div class="shots" data-design="o"></div>
+    <p class="note">This uses Cardo italic for "Welcome". Any of the fonts on the last page could be used instead.</p>
+  </section>
+
+  <section class="fonts" aria-labelledby="h-fonts">
+    <div class="head">
+      <h2 id="h-fonts">Font for "Welcome"</h2>
+      <p>The current slide uses a handwritten script, which is hard to read for some people, particularly with dyslexia or low vision. These are the alternatives, shown on Design D. Designs A to C use Cardo, the website's heading font.</p>
+    </div>
+    <div class="fontgrid">
+      <figure><img src="img/font-madi.jpg" alt="Welcome in a thin handwritten script, similar to the current slide"><figcaption><b>Current style</b> – handwritten script, for comparison</figcaption></figure>
+      <figure><img src="img/font-cardo.jpg" alt="Welcome in Cardo bold, a classic serif"><figcaption><b>1. Cardo bold</b> – website heading font</figcaption></figure>
+      <figure><img src="img/font-cardoi.jpg" alt="Welcome in Cardo italic, a slanted serif"><figcaption><b>2. Cardo italic</b> – website accent style</figcaption></figure>
+      <figure><img src="img/font-inter.jpg" alt="Welcome in Inter, a plain modern sans-serif"><figcaption><b>3. Inter</b> – website body font</figcaption></figure>
+      <figure><img src="img/font-atk.jpg" alt="Welcome in Atkinson Hyperlegible, a sans-serif with distinct letter shapes"><figcaption><b>4. Atkinson Hyperlegible</b> – made for low-vision readers</figcaption></figure>
+      <figure><img src="img/font-cav.jpg" alt="Welcome in Caveat, a casual handwritten style"><figcaption><b>5. Caveat</b> – handwritten but readable</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="decide" aria-labelledby="h-decide">
+    <h2 id="h-decide">Decisions needed</h2>
+    <ol>
+      <li><b>Which design should we use?</b> A. Hero, B. Street, C. Circle or D. Updated original.</li>
+      <li><b>Which font for "Welcome"?</b> This matters most for Design D; A to C use Cardo, the website's heading font, but could use any of the options.</li>
+      <li><b>Anything to change</b> before the final version is made, for example wording, or how it looked on the projector.</li>
+    </ol>
+    <p class="status">Full-size versions of every slide (1920 × 1080) are available to try on the projector.</p>
+  </section>
+</div>
+<script>
+const DESIGNS = {a:'A. Hero', b:'B. Street', c:'C. Circle', o:'D. Updated original'};
+const VERSIONS = [
+  ['welcome','Welcome','before the service, with the website and QR code'],
+  ['quiet','Quiet','during prayer or talks, with no words to draw the eye'],
+  ['goodbye','Goodbye','as people leave'],
+  ['xmas','Christmas','an example of a seasonal version'],
+];
+document.querySelectorAll('.shots').forEach(box => {
+  const d = box.dataset.design;
+  VERSIONS.forEach(([key, name, what]) => {
+    const fig = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = `img/${d}-${key}.jpg`; img.width = 1280; img.height = 720;
+    img.alt = `${DESIGNS[d]}, ${name} version`;
+    const cap = document.createElement('figcaption');
+    const b = document.createElement('b'); b.textContent = name;
+    cap.append(b, ` – ${what}`);
+    fig.append(img, cap); box.append(fig);
+  });
+});
+</script></body></html>

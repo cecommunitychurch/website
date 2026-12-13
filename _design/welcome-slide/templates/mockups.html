@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Welcome slide mock-ups</title>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+/* Laid out on a 1470x827 grid; rendered at 1.306x to give 1920x1080. */
+:root{
+  --ink:#111111; --paper:#f9f9f7; --muted:#4a4a4a;
+  --rust:#d8613c; --rust-dark:#b84e2c; --rust-deep:#8f3a20; --tan:#c2a990; --sage:#b1c5a4;
+  --candle:#e9c46a; --gold-light:#f6dc96; --cream:#f3ead6;
+  --purple:#be8fcd; --blue:#7ca4c4; --green:#b2cb65; --yellow:#e6c34b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1470px;height:827px;overflow:hidden;background:var(--paper)}
+.slide{position:relative;width:1470px;height:827px;overflow:hidden}
+canvas{position:absolute;inset:0;pointer-events:none}
+.layer{position:absolute;inset:0}
+.cardo{font-family:Cardo,serif}
+.inter{font-family:Inter,sans-serif}
+
+/* QR tile: always dark modules on white, whatever the background */
+.qr{position:absolute;background:#fff;border-radius:12px;padding:14px 14px 10px;text-align:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.qr img{display:block;width:170px;height:170px}
+.qr span{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:19px;color:var(--ink);margin-top:8px}
+
+/* ---------- A: hero ---------- */
+.d-a{background:
+    radial-gradient(ellipse 80% 60% at 30% 55%, rgba(216,97,60,.18), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 72% 30%, rgba(177,197,164,.12), transparent 60%),
+    linear-gradient(160deg,#1a1714 0%,#111111 50%,#1c1810 100%);color:#fff}
+.d-a.m-xmas{background:
+    radial-gradient(ellipse 45% 55% at 50% 45%, rgba(233,196,106,.13), transparent 68%),
+    radial-gradient(ellipse 50% 60% at 5% 85%, rgba(177,197,164,.08), transparent 60%),
+    #111111}
+.d-a .stack{position:absolute;left:0;right:0;top:0;bottom:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.d-a .em{width:120px;margin-bottom:30px}
+.d-a.m-quiet .em{width:190px;margin:0}
+.d-a h1{font-family:Cardo,serif;font-weight:400;font-size:220px;line-height:.9}
+.d-a.m-goodbye h1{font-size:150px;line-height:1}
+.d-a .sub{font-family:Cardo,serif;font-style:italic;font-size:52px;color:var(--tan);margin-top:30px}
+.d-a.m-xmas .sub{color:var(--candle)}
+.d-a .url{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-family:Inter,sans-serif;font-size:28px;color:rgba(255,255,255,.82)}
+.d-a .qr{right:48px;bottom:40px}
+
+/* ---------- B: street ---------- */
+.d-b{background:var(--paper);color:var(--ink)}
+.d-b .photo{position:absolute;right:64px;top:64px;bottom:64px;width:620px;border-radius:16px;
+  background:url(street-crop.png) 38% center/cover;box-shadow:0 8px 32px rgba(0,0,0,.10)}
+.d-b.m-xmas .photo{background-image:url(dusk-crop.png)}
+.d-b .qr{right:88px;bottom:88px}
+.d-b .stack{position:absolute;left:92px;top:0;bottom:0;width:620px;display:flex;flex-direction:column;justify-content:center}
+.d-b .em{width:100px;margin-bottom:36px}
+.d-b.m-quiet .stack{align-items:center}
+.d-b.m-quiet .em{width:150px;margin:0}
+.d-b h1{font-family:Cardo,serif;font-weight:700;font-size:138px;line-height:.95}
+.d-b.m-goodbye h1{font-size:92px;line-height:1.05}
+.d-b .sub{font-family:Cardo,serif;font-style:italic;font-size:44px;line-height:1.2;margin-top:26px;color:var(--muted)}
+.d-b.m-xmas .sub{color:var(--rust-deep)}
+.d-b .rule{width:96px;height:6px;background:var(--rust);border-radius:3px;margin:36px 0 26px}
+.d-b .url{font-family:Inter,sans-serif;font-weight:500;font-size:30px}
+
+/* ---------- C: circle ---------- */
+.d-c{background:var(--paper);color:var(--ink)}
+.d-c.m-xmas{background:radial-gradient(ellipse 50% 55% at 50% 50%, rgba(233,196,106,.10), transparent 70%),#111111;color:#fff}
+.d-c svg{position:absolute;left:50%;top:50%;width:827px;height:827px;transform:translate(-50%,-50%)}
+.d-c .stack{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.d-c h1{font-family:Cardo,serif;font-weight:700;font-size:126px;line-height:.95}
+
+.d-c .sub{font-family:Inter,sans-serif;font-weight:500;font-size:30px;margin-top:28px}
+.d-c.m-xmas .sub{font-family:Cardo,serif;font-style:italic;font-weight:400;font-size:46px;color:var(--candle)}
+.d-c .url{font-family:Inter,sans-serif;font-size:26px;margin-top:12px;color:var(--muted)}
+.d-c.m-xmas .url{color:rgba(255,255,255,.82)}
+.d-c .em{width:150px}
+.d-c .qr{right:48px;bottom:40px}
+
+/* ---------- O: updated original ---------- */
+.d-o{background:url(day.png) center/cover;color:var(--ink)}
+.d-o.m-xmas{background-image:url(dusk.png);color:var(--cream)}
+.d-o .scrim{background:
+  radial-gradient(ellipse 52% 36% at 50% 32%, rgba(249,249,247,.82), rgba(249,249,247,.55) 55%, transparent 85%),
+  radial-gradient(ellipse 20% 16% at 83% 88%, rgba(249,249,247,.6), transparent 80%)}
+.d-o.m-xmas .scrim{background:
+  radial-gradient(ellipse 50% 36% at 50% 35%, rgba(16,26,46,.62), rgba(16,26,46,.3) 60%, transparent 82%),
+  radial-gradient(ellipse 22% 26% at 83% 82%, rgba(16,26,46,.68), transparent 78%)}
+.d-o .word{position:absolute;left:0;right:0;top:120px;height:270px;display:flex;align-items:center;justify-content:center;
+  font-family:Cardo,serif;font-style:italic;font-size:250px;line-height:1;-webkit-text-stroke:1px currentColor}
+.d-o.m-goodbye .word{font-size:150px}
+.d-o.m-xmas .word{text-shadow:0 0 14px rgba(13,20,38,.55),0 2px 3px rgba(13,20,38,.5)}
+.d-o .sub{position:absolute;left:0;right:0;top:392px;text-align:center;font-family:Cardo,serif;font-style:italic;font-size:56px;
+  color:var(--gold-light);text-shadow:0 0 12px rgba(13,20,38,.7),0 2px 3px rgba(13,20,38,.6)}
+.d-o .logo{position:absolute;right:58px;bottom:52px;width:420px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.d-o .logo .em{width:128px;filter:drop-shadow(0 0 4px rgba(255,255,255,.8))}
+.d-o .logo .wm{width:420px;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.d-o.m-xmas .logo .em{filter:drop-shadow(0 1px 6px rgba(13,20,38,.6))}
+.d-o.m-xmas .logo .wm{filter:drop-shadow(0 1px 6px rgba(13,20,38,.6))}
+.d-o .qr{left:48px;bottom:40px}
+</style></head>
+<body>
+<div class="slide" id="s"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const d = q.get('d') || 'a', m = q.get('m') || 'welcome';
+const s = document.getElementById('s');
+s.className = `slide d-${d} m-${m}`;
+
+const QR = `<div class="qr"><img src="qr.svg" alt="QR code for cecommunitychurch.com"><span>Scan for our website</span></div>`;
+const URL_ = 'cecommunitychurch.com';
+const NAME = 'Coopers Edge Community Church';
+const words = {
+  welcome: {h:'Welcome', sub: d==='b' ? 'to Coopers Edge<br>Community Church' : NAME},
+  goodbye: {h: d==='o' ? 'Thank you for coming' : d==='c' ? 'Thank you' : 'Thank you for<br>joining us',
+           sub: d==='c' ? 'for joining us today' : 'We hope to see you again soon'},
+  xmas:    {h:'Welcome', sub:'Happy Christmas'},
+};
+const w = words[m];
+const quiet = m === 'quiet';
+let html = '';
+
+if (d === 'a') {
+  html = `<div class="stack"><img class="em" src="emblem.webp" alt="">
+    ${quiet ? '' : `<h1>${w.h}</h1><p class="sub">${w.sub}</p>`}</div>
+    ${quiet ? '' : `<p class="url">${URL_}</p>${QR}`}`;
+  if (m === 'xmas') html = `<canvas id="stars" width="1470" height="827"></canvas>` + html;
+}
+if (d === 'b') {
+  html = `<div class="photo" role="img" aria-label="Houses along the green at Coopers Edge"></div>
+    <div class="stack"><img class="em" src="emblem.webp" alt="">
+    ${quiet ? '' : `<h1>${w.h}</h1><p class="sub">${w.sub}</p><div class="rule"></div><p class="url">${URL_}</p>`}</div>
+    ${quiet ? '' : QR}`;
+}
+if (d === 'c') {
+  html = `<svg viewBox="-413 -413 826 826" aria-hidden="true"></svg><div class="stack">
+    ${quiet ? '<img class="em" src="emblem.webp" alt="">' :
+      `<h1>${w.h}</h1><p class="sub">${m==='welcome' ? NAME : w.sub}</p><p class="url">${URL_}</p>`}</div>
+    ${quiet ? '' : QR}`;
+  if (m === 'xmas') html = `<canvas id="stars" width="1470" height="827"></canvas>` + html;
+}
+if (d === 'o') {
+  const cream = m === 'xmas';
+  html = `<div class="layer scrim"></div>
+    ${quiet ? '' : `<div class="word">${w.h}</div>`}
+    ${m === 'xmas' ? `<div class="sub">${w.sub}</div>` : ''}
+    <div class="logo"><img class="em" src="${cream ? 'emblem-cream.png' : 'emblem.webp'}" alt="">
+      <img class="wm" src="${cream ? 'logo-wide-cream.png' : 'logo-wide-ink.png'}" alt="${NAME}"></div>
+    ${quiet ? '' : QR}`;
+  if (m === 'xmas') html += `<canvas id="snow" width="1470" height="827"></canvas>`;
+}
+s.innerHTML = html;
+
+// seeded randomness so every render is identical
+let seed = 11; const r = () => ((seed = (seed*16807) % 2147483647) / 2147483647);
+
+// C: the emblem's four circling arrows
+const svg = s.querySelector('svg');
+if (svg) {
+  const R = 365, css = getComputedStyle(document.documentElement);
+  ['--purple','--blue','--yellow','--green'].forEach((c, i) => {
+    const a0 = (-180 + i*90 + 10) * Math.PI/180, a1 = (-180 + (i+1)*90 - 12) * Math.PI/180;
+    const p = a => [R*Math.cos(a), R*Math.sin(a)];
+    const [x0,y0] = p(a0), [x1,y1] = p(a1), col = css.getPropertyValue(c).trim();
+    svg.insertAdjacentHTML('beforeend', `<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="round"/>`);
+    const t = a1 + Math.PI/2, k = 32, tip = [x1 + k*.9*Math.cos(t), y1 + k*.9*Math.sin(t)];
+    const l = [x1 + k*Math.cos(a1), y1 + k*Math.sin(a1)], rr = [x1 - k*Math.cos(a1), y1 - k*Math.sin(a1)];
+    svg.insertAdjacentHTML('beforeend', `<polygon points="${l} ${tip} ${rr}" fill="${col}" stroke="${col}" stroke-width="10" stroke-linejoin="round"/>`);
+  });
+}
+
+// stars: faint, and kept away from the words
+const stars = document.getElementById('stars');
+if (stars) {
+  const g = stars.getContext('2d');
+  for (let i = 0; i < 140; i++) {
+    const x = r()*1470, y = r()*827, sz = r() < .08 ? 1.6 : .5 + r()*.8, a = .2 + r()*.45;
+    if (x > 300 && x < 1170 && y > 150 && y < 640) continue;
+    g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(x, y, sz, 0, 7); g.fill();
+  }
+}
+// snow for the Christmas photo version, clear of text, logo and QR
+const snow = document.getElementById('snow');
+if (snow) {
+  const g = snow.getContext('2d');
+  const clear = [[180,120,1290,460],[1000,540,1430,790],[30,560,260,800]];
+  for (let i = 0; i < 260; i++) {
+    const x = r()*1470, y = r()*827, dd = r();
+    if (clear.some(([a,b,c,e]) => x>a && x<c && y>b && y<e)) continue;
+    const sz = dd < .85 ? .8 + dd*1.8 : 3 + r()*3;
+    g.filter = dd < .85 ? 'none' : 'blur(2px)';
+    g.fillStyle = `rgba(243,234,214,${dd < .85 ? .35 + r()*.4 : .35})`;
+    g.beginPath(); g.arc(x, y, sz, 0, 7); g.fill();
+  }
+}
+</script></body></html>

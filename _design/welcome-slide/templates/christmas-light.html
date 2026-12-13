@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Christmas welcome</title>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital@1&family=Ms+Madi&display=block" rel="stylesheet">
+<style>
+:root{ --ink:#0d0f14; --candle:#e9c46a; --cream:#f3ead6; --sage:#b1c5a4; --gold-light:#f6dc96; }
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1470px;height:827px;overflow:hidden;background:var(--ink)}
+.slide{position:relative;width:1470px;height:827px;background:url(dusk.png) center/cover}
+.glow{position:absolute;inset:0;background:
+  radial-gradient(ellipse 50% 36% at 50% 35%, rgba(16,26,46,.62), rgba(16,26,46,.3) 60%, transparent 82%),
+  radial-gradient(ellipse 22% 26% at 83% 82%, rgba(16,26,46,.68), transparent 78%),
+  radial-gradient(ellipse 40% 40% at 4% 90%, rgba(177,197,164,.07), transparent 60%)}
+canvas{position:absolute;inset:0}
+.word{position:absolute;left:0;right:0;top:128px;text-align:center;
+  font-family:'Ms Madi',cursive;font-size:330px;line-height:1;color:var(--cream);
+  -webkit-text-stroke:4px var(--cream);paint-order:stroke fill;
+  text-shadow:0 0 14px rgba(13,20,38,.55),0 2px 3px rgba(13,20,38,.5)}
+.sub{position:absolute;left:0;right:0;top:388px;text-align:center;
+  font-family:'Cardo',serif;font-style:italic;font-size:58px;color:var(--gold-light);
+  letter-spacing:.02em;-webkit-text-stroke:.6px var(--gold-light);
+  text-shadow:0 0 12px rgba(13,20,38,.7),0 2px 3px rgba(13,20,38,.6)}
+.logo{position:absolute;right:58px;bottom:56px;width:404px;filter:drop-shadow(0 1px 6px rgba(13,20,38,.6));display:flex;flex-direction:column;align-items:center;gap:10px;}
+.logo .em{width:112px}
+.logo .wm{width:404px;margin-top:-8px}
+</style></head>
+<body><div class="slide">
+  <div class="glow"></div>
+  <canvas id="sky" width="1470" height="827"></canvas>
+  <div class="word">Welcome</div>
+  <div class="sub">Happy Christmas</div>
+  <div class="logo"><img class="em" src="emblem-cream.png" alt=""><img class="wm" src="logo-wide-cream.png" alt="Coopers Edge Community Church"></div>
+  <canvas id="snow" width="1470" height="827"></canvas>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.has('notext')) document.querySelectorAll('.word,.sub,.logo').forEach(e=>e.style.visibility='hidden');
+const clear=[[180,140,1290,370],[540,385,930,460],[1000,540,1430,780]];
+const inClear=(x,y)=>clear.some(([a,b,c,d])=>x>a&&x<c&&y>b&&y<d);
+let seed=11; const r=()=>((seed=(seed*16807)%2147483647)/2147483647);
+const sky=document.getElementById('sky').getContext('2d');
+for(let i=0;i<170;i++){const x=r()*1470,y=Math.pow(r(),1.6)*400,s=r()<.08?1.6:.5+r()*.8;
+  sky.fillStyle=`rgba(255,255,255,${.25+r()*.5})`;sky.beginPath();sky.arc(x,y,s,0,7);sky.fill();}
+const sn=document.getElementById('snow').getContext('2d');
+for(let i=0;i<260;i++){const x=r()*1470,y=r()*827,d=r(); if(inClear(x,y)) continue;
+  const s=d<.85?0.8+d*1.8:3+r()*3; sn.filter=d<.85?'none':'blur(2px)';
+  sn.fillStyle=`rgba(243,234,214,${d<.85?.35+r()*.4:.35})`;sn.beginPath();sn.arc(x,y,s,0,7);sn.fill();}
+</script></body></html>
