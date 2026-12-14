@@ -1,20 +1,6 @@
 {
-  "lastUpdated": "2026-12-13T00:00:00Z",
+  "lastUpdated": "2026-12-14T00:00:00Z",
   "events": [
-    {
-      "id": "359",
-      "title": "Christmas Carols",
-      "date": "2026-12-13",
-      "startTime": "16:00",
-      "endTime": "17:00",
-      "location": "The Edge Community Centre",
-      "description": "Join us for a fun and interactive carol celebration for the whole family!\n\nSing along to favourite Christmas carols and discover the joy of the Christmas story together.",
-      "category": "sunday",
-      "categoryLabel": "Sunday Service",
-      "categoryColour": "#15aabf",
-      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/359_jCgmjbOW_lg.png",
-      "signupUrl": ""
-    },
     {
       "id": "325",
       "title": "Brick Club",
