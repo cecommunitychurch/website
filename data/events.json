@@ -44,6 +44,20 @@
       "signupUrl": ""
     },
     {
+      "id": "362",
+      "title": "The Gathering",
+      "date": "2027-01-03",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
+      "signupUrl": ""
+    },
+    {
       "id": "326",
       "title": "Brick Club",
       "date": "2027-01-05",
@@ -72,6 +86,34 @@
       "signupUrl": ""
     },
     {
+      "id": "375",
+      "title": "The Ark Toddler Group",
+      "date": "2027-01-06",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "365",
+      "title": "Sunday Service",
+      "date": "2027-01-10",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
+      "signupUrl": ""
+    },
+    {
       "id": "327",
       "title": "Brick Club",
       "date": "2027-01-12",
@@ -83,6 +125,34 @@
       "categoryLabel": "General",
       "categoryColour": "#062f6a",
       "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/316_xmkdFFx8_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "376",
+      "title": "The Ark Toddler Group",
+      "date": "2027-01-13",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "366",
+      "title": "Sunday Service",
+      "date": "2027-01-17",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
       "signupUrl": ""
     },
     {
@@ -100,6 +170,34 @@
       "signupUrl": ""
     },
     {
+      "id": "377",
+      "title": "The Ark Toddler Group",
+      "date": "2027-01-20",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "367",
+      "title": "Sunday Service",
+      "date": "2027-01-24",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
+      "signupUrl": ""
+    },
+    {
       "id": "329",
       "title": "Brick Club",
       "date": "2027-01-26",
@@ -111,6 +209,34 @@
       "categoryLabel": "General",
       "categoryColour": "#062f6a",
       "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/316_xmkdFFx8_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "378",
+      "title": "The Ark Toddler Group",
+      "date": "2027-01-27",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "368",
+      "title": "Sunday Service",
+      "date": "2027-01-31",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
       "signupUrl": ""
     },
     {
@@ -142,6 +268,34 @@
       "signupUrl": ""
     },
     {
+      "id": "379",
+      "title": "The Ark Toddler Group",
+      "date": "2027-02-03",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "363",
+      "title": "The Gathering",
+      "date": "2027-02-07",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
+      "signupUrl": ""
+    },
+    {
       "id": "331",
       "title": "Brick Club",
       "date": "2027-02-09",
@@ -156,6 +310,48 @@
       "signupUrl": ""
     },
     {
+      "id": "380",
+      "title": "The Ark Toddler Group",
+      "date": "2027-02-10",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "369",
+      "title": "Sunday Service",
+      "date": "2027-02-14",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
+      "signupUrl": ""
+    },
+    {
+      "id": "370",
+      "title": "Sunday Service",
+      "date": "2027-02-21",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
+      "signupUrl": ""
+    },
+    {
       "id": "332",
       "title": "Brick Club",
       "date": "2027-02-23",
@@ -167,6 +363,34 @@
       "categoryLabel": "General",
       "categoryColour": "#062f6a",
       "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/316_xmkdFFx8_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "381",
+      "title": "The Ark Toddler Group",
+      "date": "2027-02-24",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "371",
+      "title": "Sunday Service",
+      "date": "2027-02-28",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
       "signupUrl": ""
     },
     {
@@ -198,6 +422,34 @@
       "signupUrl": ""
     },
     {
+      "id": "382",
+      "title": "The Ark Toddler Group",
+      "date": "2027-03-03",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "364",
+      "title": "The Gathering",
+      "date": "2027-03-07",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
+      "signupUrl": ""
+    },
+    {
       "id": "334",
       "title": "Brick Club",
       "date": "2027-03-09",
@@ -209,6 +461,34 @@
       "categoryLabel": "General",
       "categoryColour": "#062f6a",
       "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/316_xmkdFFx8_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "383",
+      "title": "The Ark Toddler Group",
+      "date": "2027-03-10",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "372",
+      "title": "Sunday Service",
+      "date": "2027-03-14",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
       "signupUrl": ""
     },
     {
