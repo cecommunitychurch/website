@@ -1,20 +1,6 @@
 {
-  "lastUpdated": "2026-12-20T00:00:00Z",
+  "lastUpdated": "2026-12-21T00:00:00Z",
   "events": [
-    {
-      "id": "361",
-      "title": "Christmas Social",
-      "date": "2026-12-20",
-      "startTime": "16:00",
-      "endTime": "17:30",
-      "location": "The Edge Community Centre",
-      "description": "This week, we're having a Christmas social!\n\nCome along and enjoy games, a quiz, and pizza 🍕 Christmas jumpers and hats are most welcome!\n\nPlease sign up if possible so we know roughly how much pizza to buy.",
-      "category": "sunday",
-      "categoryLabel": "Sunday Service",
-      "categoryColour": "#15aabf",
-      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/361_HK1C1fni_lg.png",
-      "signupUrl": "https://cecommunitychurch.churchsuite.com/events/yxiszett"
-    },
     {
       "id": "360",
       "title": "Christmas Eve Pyjama Party",
@@ -503,6 +489,20 @@
       "categoryLabel": "General",
       "categoryColour": "#062f6a",
       "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "373",
+      "title": "Sunday Service",
+      "date": "2027-03-21",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
       "signupUrl": ""
     }
   ]
