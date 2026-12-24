@@ -49,6 +49,24 @@ All use the website's own type and colours: Cardo for headings, Inter for everyt
 
 Font candidates for "Welcome": Cardo bold, Cardo italic, Inter, Atkinson Hyperlegible (designed for low-vision readers), Lexend and Caveat. Claude's suggestion was Cardo, for consistency with the website, or Atkinson Hyperlegible if accessibility should decide it.
 
+## Welcome loop (video)
+
+A moving version of Design A, made 2026-12-24 as an option to put alongside the static slide. It is a 40-second MP4 that loops seamlessly at 1920×1080 and 25 fps.
+
+| Time | Scene | Content |
+|---|---|---|
+| 16s | Welcome | Same as the static A slide |
+| 12s | New here? | What happens today. The wording changes with the Sunday: The Gathering is all-age, EQUIP has Coopers Kids going out, and the 3rd Sunday has communion. Taken from the homepage's "How we gather" |
+| 12s | This week | Events from `data/events.json` for the six days after, then next Sunday (at most four rows) |
+
+The website address and QR code stay fixed in place for the whole loop, so people can scan at any point. The rust and sage glows drift slowly on a 40-second cycle. Scenes fade out and in over 0.9 seconds, rising 12px as they appear. There is no flashing or zooming. `A-Hero_Quiet-loop.mp4` is the emblem alone with the same drifting glow, for use during prayer and talks.
+
+Not decided yet:
+
+- [ ] Whether leadership wants a loop at all, or a static slide only
+- [ ] Which software plays it on the projector PC, and whether that software loops an MP4 (PowerPoint, ProPresenter and OpenLP all can)
+- [ ] Who rebuilds it each week. "This week" goes out of date, so it needs `build-loop.sh` run after the ChurchSuite sync each week, or the scene dropping
+
 ## Accessibility standards used
 
 - **Contrast target 7:1** for the main words and the logo, and at least 4.5:1 for everything else. WCAG's minimum for large text is 3:1, but projectors lose contrast, especially with room lights on.
@@ -91,5 +109,13 @@ How it works:
 2. `scripts/grade_photo.py` turns the photo into night or dusk, with snow on the roofs, frost on the grass, lit windows and streetlamps. The window positions are hand-mapped coordinates in the script.
 3. `scripts/make_assets.py` makes the daytime photo, the crops, the cream and ink versions of the logo, and the QR code.
 4. Each HTML file in `templates/` is one slide layout, screenshotted by headless Chrome. `mockups.html` draws any design and version from `?d=a|b|c|o&m=welcome|quiet|goodbye|xmas`. It is laid out at 1470×827 and rendered at 1.306× scale to give 1920×1080.
+
+The loop is built separately, for one Sunday, after `build.sh` has run once:
+
+```sh
+_design/welcome-slide/build-loop.sh 2027-01-03   # date optional, defaults to next Sunday
+```
+
+It writes `build/loop-data.js` with `scripts/loop_data.py`, screenshots each scene of `templates/loop.html` as a transparent layer, then `scripts/make_loop.py` redraws the background each frame and encodes with ffmpeg (about two minutes). Outputs: `A-Hero_Welcome-loop.mp4`, `A-Hero_Quiet-loop.mp4` and a poster PNG of the first frame. Preview any scene in a browser with `build/loop.html?scene=week&bg`.
 
 To change a design, edit `templates/mockups.html` and rebuild. To check a change, open the built HTML in `build/` in a browser at 1470×827, or look at the PNGs.

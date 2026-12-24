@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Welcome loop layers</title>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<script src="loop-data.js"></script>
+<style>
+/* One text layer of the Design A welcome loop, on a transparent background.
+   ?scene=welcome|newhere|week|frame|quiet   add &bg to preview over the static background.
+   Laid out on a 1470x827 grid like mockups.html; rendered at 1.306x to give 1920x1080. */
+:root{--tan:#c2a990;--rust-light:#ec8a68;--sage:#b1c5a4;--white:#fff;--soft:rgba(255,255,255,.82)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1470px;height:827px;overflow:hidden;background:transparent;color:var(--white)}
+body.bg{background:
+    radial-gradient(ellipse 80% 60% at 30% 55%, rgba(216,97,60,.18), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 72% 30%, rgba(177,197,164,.12), transparent 60%),
+    linear-gradient(160deg,#1a1714 0%,#111111 50%,#1c1810 100%)}
+.stack{position:absolute;left:0;right:0;top:0;bottom:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.em{width:120px;margin-bottom:30px}
+h1{font-family:Cardo,serif;font-weight:400;font-size:220px;line-height:.9}
+h2{font-family:Cardo,serif;font-weight:400;font-size:112px;line-height:1}
+.sub{font-family:Cardo,serif;font-style:italic;font-size:52px;color:var(--tan);margin-top:30px}
+.kicker{font-family:Inter,sans-serif;font-weight:600;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--rust-light);margin-bottom:22px}
+.lines{list-style:none;margin-top:44px;font-family:Inter,sans-serif;font-size:36px;line-height:1.35}
+.lines li+li{margin-top:22px}
+.lines b{font-weight:600}
+.lines .dim{color:var(--tan)}
+
+/* "This week" rows: day | event, kept clear of the QR tile */
+.rows{margin-top:44px;width:900px;text-align:left;font-family:Inter,sans-serif}
+.row{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:20px 0;border-top:2px solid rgba(194,169,144,.35)}
+.full h2{font-size:84px}.full .rows{margin-top:30px}.full .row{padding:16px 0}
+.row:last-child{border-bottom:2px solid rgba(194,169,144,.35)}
+.row .day{font-weight:600;font-size:32px;color:var(--tan)}
+.row .day small{display:block;font-weight:400;font-size:26px;margin-top:4px}
+.row .what{font-family:Cardo,serif;font-weight:700;font-size:46px;line-height:1.05}
+.row .where{font-size:26px;color:var(--soft);margin-top:6px}
+
+/* persistent frame: website and QR never move or fade */
+.url{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-family:Inter,sans-serif;font-size:28px;color:var(--soft)}
+.qr{position:absolute;right:48px;bottom:40px;background:#fff;border-radius:12px;padding:14px 14px 10px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.qr img{display:block;width:170px;height:170px}
+.qr span{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:19px;color:#111;margin-top:8px}
+.quiet .em{width:190px;margin:0}
+</style></head>
+<body>
+<div id="s"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const scene = q.get('scene') || 'welcome';
+if (q.has('bg')) document.body.classList.add('bg');
+const D = window.LOOP || {today: {lines: []}, week: []};
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const scenes = {
+  welcome: `<div class="stack"><img class="em" src="emblem.webp" alt="">
+    <h1>Welcome</h1><p class="sub">Coopers Edge Community Church</p></div>`,
+
+  // wording comes from the homepage's "How we gather" and depends on which Sunday it is
+  newhere: `<div class="stack"><p class="kicker">New here?</p><h2>Make yourself at home</h2>
+    <ul class="lines">${D.today.lines.map(l => `<li>${l}</li>`).join('')}</ul></div>`,
+
+  week: `<div class="stack${D.week.length > 3 ? ' full' : ''}"><p class="kicker">This week</p><h2>Coming up</h2>
+    <div class="rows">${D.week.map(e => `<div class="row">
+      <div class="day">${esc(e.day)}<small>${esc(e.time)}</small></div>
+      <div><div class="what">${esc(e.title)}</div><div class="where">${esc(e.where)}</div></div></div>`).join('')}
+    </div></div>`,
+
+  frame: `<p class="url">cecommunitychurch.com</p>
+    <div class="qr"><img src="qr.svg" alt="QR code for cecommunitychurch.com"><span>Scan for our website</span></div>`,
+
+  quiet: `<div class="stack quiet"><img class="em" src="emblem.webp" alt=""></div>`,
+};
+document.getElementById('s').innerHTML = scenes[scene];
+</script></body></html>
