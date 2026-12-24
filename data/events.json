@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T00:00:00Z",
+  "lastUpdated": "2026-12-24T00:00:00Z",
   "events": [
     {
       "id": "360",
@@ -517,6 +517,20 @@
       "categoryLabel": "General",
       "categoryColour": "#062f6a",
       "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/316_xmkdFFx8_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "385",
+      "title": "The Ark Toddler Group",
+      "date": "2027-03-24",
+      "startTime": "21:30",
+      "endTime": "23:00",
+      "location": "Community Centre",
+      "description": "This group is run by Coopers Edge Community Church and our hope is this will be a place of sanctuary, fun and belonging for the families of Coopers Edge.\n\nOur time together looks like:\n\n9.30am Doors open\n\n9.30-10.30am Free Play - help yourself to coffee!\n\n10.30am Tidy Up Time\n\n10.40am Song Time\n\n10.50am Snack and Bible Story",
+      "category": "toddler",
+      "categoryLabel": "General",
+      "categoryColour": "#062f6a",
+      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
       "signupUrl": ""
     }
   ]
