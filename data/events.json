@@ -1,20 +1,6 @@
 {
-  "lastUpdated": "2026-12-24T00:00:00Z",
+  "lastUpdated": "2026-12-25T00:00:00Z",
   "events": [
-    {
-      "id": "360",
-      "title": "Christmas Eve Pyjama Party",
-      "date": "2026-12-24",
-      "startTime": "17:30",
-      "endTime": "18:00",
-      "location": "The Edge Community Centre",
-      "description": "Come cosy in your favourite PJs and get ready for the big day with us!\n\nA short, relaxed 30-minute service for the whole family as we celebrate the joy of Christmas together.",
-      "category": "general",
-      "categoryLabel": "General",
-      "categoryColour": "#062f6a",
-      "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/360_BApRFswD_lg.png",
-      "signupUrl": ""
-    },
     {
       "id": "362",
       "title": "The Gathering",
