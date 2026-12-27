@@ -89,6 +89,8 @@ cecc-website/
 │
 ├── images/             Photos and graphics used on the site
 │
+├── _seasonal/          Christmas and Easter pages kept between seasons (not published; see its README)
+│
 ├── scripts/
 │   └── sync_churchsuite.py   Script that fetches events from ChurchSuite
 │

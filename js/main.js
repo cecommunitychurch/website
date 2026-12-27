@@ -9,8 +9,10 @@
   /* ---- Scroll-aware nav ---------------------------------- */
   const nav = document.querySelector('.site-nav');
   if (nav) {
+    // Pages with no dark hero (e.g. 404) add .nav-solid to keep the light nav at the top of the page
+    const alwaysSolid = nav.classList.contains('nav-solid');
     const onScroll = () => {
-      nav.classList.toggle('scrolled', window.scrollY > 20);
+      nav.classList.toggle('scrolled', alwaysSolid || window.scrollY > 20);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll(); // run once on load
@@ -37,6 +39,16 @@
       });
     });
 
+    // Close on Escape and return focus to the menu button
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        toggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+        toggle.focus();
+      }
+    });
+
     // Close on outside click
     document.addEventListener('click', (e) => {
       if (!nav.contains(e.target) && !mobileMenu.contains(e.target)) {
@@ -48,7 +60,7 @@
   }
 
   /* ---- Active nav link ----------------------------------- */
-  // GitHub Pages serves /christmas and /christmas.html alike, so compare without the extension
+  // GitHub Pages serves /page and /page.html alike, so compare without the extension
   const stripExt = (path) => path.replace(/\.html$/, '');
   const currentPath = stripExt(window.location.pathname.split('/').pop() || 'index.html');
   document.querySelectorAll('.nav-link').forEach(link => {
@@ -116,6 +128,7 @@
   }
 
   /* ---- Smooth scroll for anchor buttons ----------------- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
       const target = document.querySelector(anchor.getAttribute('href'));
@@ -123,7 +136,7 @@
         e.preventDefault();
         const offset = (nav ? nav.offsetHeight : 0) + 16;
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
+        window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
       }
     });
   });

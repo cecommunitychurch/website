@@ -1,0 +1,75 @@
+/* Easter styles, cut from css/style.css on 2026-12-27 (easter.html was removed in May 2026
+   but these rules were left behind). To reuse: paste back into css/style.css. */
+
+/* ---- Easter Events Cards ------------------------------- */
+.easter-grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .easter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .easter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.easter-card {
+  background: var(--col-white);
+  border: 1px solid var(--col-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  gap: var(--space-md);
+}
+
+.easter-date-block {
+  flex-shrink: 0;
+  background: var(--col-rust);
+  color: var(--col-white);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+  min-width: 56px;
+}
+
+.easter-date-day {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.easter-date-month {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.easter-card-content h4 {
+  font-family: var(--font-serif);
+  margin-bottom: 0.3rem;
+}
+
+.easter-time {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--col-rust);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.easter-card-content p {
+  font-size: 0.88rem;
+  color: var(--col-muted);
+}
+
