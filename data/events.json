@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-27T00:00:00Z",
+  "lastUpdated": "2026-12-28T00:00:00Z",
   "events": [
     {
       "id": "362",
@@ -517,6 +517,20 @@
       "categoryLabel": "General",
       "categoryColour": "#062f6a",
       "imageUrl": "https://cdn.churchsuite.com/LgX8dGu6/calendar/events/375_dE8MNzLv_lg.png",
+      "signupUrl": ""
+    },
+    {
+      "id": "374",
+      "title": "Sunday Service",
+      "date": "2027-03-28",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "location": "Community Centre",
+      "description": "",
+      "category": "sunday",
+      "categoryLabel": "Sunday Service",
+      "categoryColour": "#15aabf",
+      "imageUrl": "",
       "signupUrl": ""
     }
   ]
